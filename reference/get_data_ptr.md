@@ -32,5 +32,5 @@ a GDAL MEM dataset.
 ``` r
 v <- sample(0:255, 20, replace = TRUE)
 get_data_ptr(v)
-#> [1] "0x5dc550dfe848"
+#> [1] "0x5b0b2bf6c3f8"
 ```
