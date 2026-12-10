@@ -273,13 +273,12 @@ and the `$outputs()` (plural) method should be called instead. The type
 of the return value corresponds to the type of the single output
 argument value (see method `$argInfo()` above). If the output argument
 has type `"DATASET"`, an object of class `GDALRaster` will be returned
-if the dataset is raster, or an object of class `GDALVector` if the
-dataset is vector. In the latter case, by default the `GDALVector`
-object will be opened on the first layer by index, but a specific layer
-name may be specified by setting the value of the field
-`$outputLayerNameForOpen` before calling the `$output()` method (see
-above). Note that currently, if the output dataset is multidimensional
-raster, only the dataset name will be returned as a character string.
+if the dataset is raster, an object of class `GDALVector` if the dataset
+is vector, or an object of class `GDALMultiDimRaster`if the dataset is
+multidimensional raster. In the `GDALVector` case, the object will be
+opened by default on the first layer by index, but a specific layer name
+may be specified by setting the value of the field
+`$outputLayerNameForOpen` before calling `$output()` (see above).
 
 `$outputs()`  
 Returns the output value(s) of the algorithm as a named list, after it
@@ -620,7 +619,7 @@ args$bbox <- c(323776.1, 5102172.0,  327466.1, 5104782.0)
 
 alg$run()
 #>  ■                                  1% |  ETA:  0s
-#> ✔ Done (13ms)
+#> ✔ Done (10ms)
 #> 
 #> [1] TRUE
 
@@ -628,7 +627,7 @@ alg$run()
 (ds_clip <- alg$output())
 #> C++ object of class <GDALRaster>
 #>   • Driver: GeoTIFF (GTiff)
-#>   • DSN: "/tmp/RtmpymyT8z/elev_clip.tif"
+#>   • DSN: "/tmp/Rtmp8jQqdW/elev_clip.tif"
 #>   • Dimensions: 123, 87, 1
 #>   • CRS: NAD83 / UTM zone 12N (EPSG:26912)
 #>   • Pixel resolution: 30.000000, 30.000000
@@ -827,7 +826,7 @@ alg$run()
 (lyr <- alg$output())
 #> C++ object of class <GDALVector>
 #>   • Driver: GeoPackage (GPKG)
-#>   • DSN: "/tmp/RtmpymyT8z/polygons_test.gpkg"
+#>   • DSN: "/tmp/Rtmp8jQqdW/polygons_test.gpkg"
 #>   • Layer: poly_multipoly
 #>   • CRS: NAD83 (EPSG:4269)
 #>   • Geometry: POLYGON
@@ -835,7 +834,7 @@ alg$run()
 alg$release()
 
 lyr$info()
-#> INFO: Open of `/tmp/RtmpymyT8z/polygons_test.gpkg'
+#> INFO: Open of `/tmp/Rtmp8jQqdW/polygons_test.gpkg'
 #>       using driver `GPKG' successful.
 #> 
 #> Layer name: poly_multipoly
